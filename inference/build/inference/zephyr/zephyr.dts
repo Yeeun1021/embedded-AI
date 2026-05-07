@@ -45,7 +45,7 @@
 
 		/* node '/pin-controller/uart30_default' defined in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_nrf54l_05_10_15-pinctrl.dtsi:30 */
 		uart30_default: uart30_default {
-			phandle = < 0xe >; /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:99 */
+			phandle = < 0x11 >; /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:99 */
 
 			/* node '/pin-controller/uart30_default/group1' defined in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_nrf54l_05_10_15-pinctrl.dtsi:31 */
 			group1 {
@@ -63,7 +63,7 @@
 
 		/* node '/pin-controller/uart30_sleep' defined in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_nrf54l_05_10_15-pinctrl.dtsi:43 */
 		uart30_sleep: uart30_sleep {
-			phandle = < 0xf >; /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:100 */
+			phandle = < 0x12 >; /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:100 */
 
 			/* node '/pin-controller/uart30_sleep/group1' defined in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_nrf54l_05_10_15-pinctrl.dtsi:44 */
 			group1 {
@@ -118,6 +118,29 @@
 			group1 {
 				psels = < 0x1600002a >; /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_nrf54l_05_10_15-pinctrl.dtsi:78 */
 				low-power-enable;       /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_nrf54l_05_10_15-pinctrl.dtsi:79 */
+			};
+		};
+
+		/* node '/pin-controller/spi30_default' defined in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:12 */
+		spi30_default: spi30_default {
+			phandle = < 0xe >; /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:30 */
+
+			/* node '/pin-controller/spi30_default/group1' defined in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:13 */
+			group1 {
+				psels = < 0x4000000 >,
+				        < 0x5000001 >; /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:14 */
+			};
+		};
+
+		/* node '/pin-controller/spi30_sleep' defined in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:18 */
+		spi30_sleep: spi30_sleep {
+			phandle = < 0xf >; /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:31 */
+
+			/* node '/pin-controller/spi30_sleep/group1' defined in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:19 */
+			group1 {
+				psels = < 0x4000000 >,
+				        < 0x5000001 >; /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:20 */
+				low-power-enable;      /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:22 */
 			};
 		};
 	};
@@ -554,7 +577,7 @@
 				easydma-maxcnt-bits = < 0x10 >; /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:393 */
 				rx-delay-supported;             /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:394 */
 				rx-delay = < 0x1 >;             /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:395 */
-				status = "disabled";            /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:396 */
+				status = "disabled";            /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:8 */
 			};
 
 			/* node '/soc/peripheral@50000000/uart@c8000' defined in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:399 */
@@ -658,7 +681,7 @@
 				pinctrl-1 = < &pwm20_sleep >;   /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:107 */
 				pinctrl-names = "default",
 				                "sleep";        /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:108 */
-				phandle = < 0x12 >;             /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:44 */
+				phandle = < 0x15 >;             /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:44 */
 			};
 
 			/* node '/soc/peripheral@50000000/pwm@d3000' defined in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:488 */
@@ -717,7 +740,7 @@
 				port = < 0x1 >;                  /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:536 */
 				gpiote-instance = < &gpiote20 >; /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:537 */
 				status = "okay";                 /* in zephyr\boards\nordic\nrf54l15dk\nrf54l_05_10_15_cpuapp_common.dtsi:73 */
-				phandle = < 0x11 >;              /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:19 */
+				phandle = < 0x14 >;              /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:19 */
 			};
 
 			/* node '/soc/peripheral@50000000/gpiote@da000' defined in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:540 */
@@ -800,7 +823,6 @@
 
 			/* node '/soc/peripheral@50000000/spi@104000' defined in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:602 */
 			spi30: spi@104000 {
-				compatible = "nordic,nrf-spim"; /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:609 */
 				#address-cells = < 0x1 >;       /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:610 */
 				#size-cells = < 0x0 >;          /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:611 */
 				reg = < 0x104000 0x1000 >;      /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:612 */
@@ -809,7 +831,14 @@
 				easydma-maxcnt-bits = < 0x10 >; /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:615 */
 				rx-delay-supported;             /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:616 */
 				rx-delay = < 0x1 >;             /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:617 */
-				status = "disabled";            /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:618 */
+				compatible = "nordic,nrf-spim"; /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:28 */
+				status = "okay";                /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:29 */
+				pinctrl-0 = < &spi30_default >; /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:30 */
+				pinctrl-1 = < &spi30_sleep >;   /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:31 */
+				pinctrl-names = "default",
+				                "sleep";        /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:32 */
+				cs-gpios = < &gpio0 0x2 0x1 >;  /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:33 */
+				phandle = < 0x16 >;             /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:43 */
 			};
 
 			/* node '/soc/peripheral@50000000/uart@104000' defined in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:621 */
@@ -817,7 +846,6 @@
 				compatible = "nordic,nrf-uarte"; /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:622 */
 				reg = < 0x104000 0x1000 >;       /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:623 */
 				interrupts = < 0x104 0x1 >;      /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:624 */
-				status = "disabled";             /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:625 */
 				endtx-stoptx-supported;          /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:626 */
 				frame-timeout-supported;         /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:627 */
 				current-speed = < 0x1c200 >;     /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:98 */
@@ -825,6 +853,7 @@
 				pinctrl-1 = < &uart30_sleep >;   /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:100 */
 				pinctrl-names = "default",
 				                "sleep";         /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:101 */
+				status = "disabled";             /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:4 */
 			};
 
 			/* node '/soc/peripheral@50000000/clock@10e000' defined in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:630 */
@@ -905,7 +934,7 @@
 				port = < 0x0 >;                  /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:699 */
 				gpiote-instance = < &gpiote30 >; /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:700 */
 				status = "okay";                 /* in zephyr\boards\nordic\nrf54l15dk\nrf54l_05_10_15_cpuapp_common.dtsi:69 */
-				phandle = < 0x13 >;              /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:70 */
+				phandle = < 0x10 >;              /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:33 */
 			};
 
 			/* node '/soc/peripheral@50000000/gpiote@10c000' defined in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:703 */
@@ -915,7 +944,7 @@
 				instance = < 0x1e >;              /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:707 */
 				interrupts = < 0x10d 0x1 >;       /* in zephyr\dts\arm\nordic\nrf54l_05_10_15_cpuapp.dtsi:92 */
 				status = "okay";                  /* in zephyr\boards\nordic\nrf54l15dk\nrf54l_05_10_15_cpuapp_common.dtsi:85 */
-				phandle = < 0x10 >;               /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:700 */
+				phandle = < 0x13 >;               /* in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:700 */
 			};
 
 			/* node '/soc/peripheral@50000000/regulator@120000' defined in zephyr\dts\vendor\nordic\nrf54l_05_10_15.dtsi:710 */
@@ -1037,6 +1066,7 @@
 		zephyr,boot-mode = &boot_mode0;             /* in zephyr\boards\nordic\nrf54l15dk\nrf54l_05_10_15_cpuapp_common.dtsi:21 */
 		zephyr,code-partition = &slot0_partition;   /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_nrf54l15_cpuapp.dts:17 */
 		zephyr,sram = &cpuapp_sram;                 /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_nrf54l15_cpuapp.dts:18 */
+		zephyr,display = &st7735r;                  /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:38 */
 	};
 
 	/* node '/rng' defined in zephyr\dts\arm\nordic\nrf54l_05_10_15_cpuapp.dtsi:30 */
@@ -1137,5 +1167,40 @@
 		watchdog0 = &wdt31;         /* in zephyr\boards\nordic\nrf54l15dk\nrf54l15dk_common.dtsi:86 */
 		mcuboot-button0 = &button0; /* in zephyr\boards\nordic\nrf54l15dk\nrf54l_05_10_15_cpuapp_common.dtsi:25 */
 		mcuboot-led0 = &led0;       /* in zephyr\boards\nordic\nrf54l15dk\nrf54l_05_10_15_cpuapp_common.dtsi:26 */
+	};
+
+	/* node '/mipi_dbi' defined in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:41 */
+	mipi_dbi {
+		compatible = "zephyr,mipi-dbi-spi"; /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:42 */
+		spi-dev = < &spi30 >;               /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:43 */
+		dc-gpios = < &gpio0 0x3 0x0 >;      /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:44 */
+		write-only;                         /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:45 */
+		#address-cells = < 0x1 >;           /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:46 */
+		#size-cells = < 0x0 >;              /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:47 */
+
+		/* node '/mipi_dbi/st7735r@0' defined in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:49 */
+		st7735r: st7735r@0 {
+			compatible = "sitronix,st7735r";                                /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:50 */
+			reg = < 0x0 >;                                                  /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:51 */
+			mipi-max-frequency = < 0x7a1200 >;                              /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:52 */
+			mipi-mode = "MIPI_DBI_MODE_SPI_4WIRE";                          /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:53 */
+			width = < 0xa0 >;                                               /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:54 */
+			height = < 0x80 >;                                              /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:55 */
+			x-offset = < 0x0 >;                                             /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:56 */
+			y-offset = < 0x0 >;                                             /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:57 */
+			madctl = < 0x60 >;                                              /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:58 */
+			colmod = < 0x5 >;                                               /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:59 */
+			vmctr1 = < 0xe >;                                               /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:60 */
+			pwctr1 = [ A2 02 84 ];                                          /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:61 */
+			pwctr2 = [ C5 ];                                                /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:62 */
+			pwctr3 = [ 0A 00 ];                                             /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:63 */
+			pwctr4 = [ 8A 2A ];                                             /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:64 */
+			pwctr5 = [ 8A EE ];                                             /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:65 */
+			frmctr1 = [ 01 2C 2D ];                                         /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:66 */
+			frmctr2 = [ 01 2C 2D ];                                         /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:67 */
+			frmctr3 = [ 01 2C 2D 01 2C 2D ];                                /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:68 */
+			gamctrp1 = [ 02 1C 07 12 37 32 29 2D 29 25 2B 39 00 01 03 10 ]; /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:69 */
+			gamctrn1 = [ 03 1D 07 06 2E 2C 29 2D 2E 2E 37 3F 00 00 02 10 ]; /* in ..\kda\keystroke_dynamic\inference\boards\nrf54l15dk_nrf54l15_cpuapp.overlay:70 */
+		};
 	};
 };

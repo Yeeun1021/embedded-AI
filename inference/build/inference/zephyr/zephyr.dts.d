@@ -29,4 +29,5 @@ empty_file.o: C:/ncs/v3.2.4/zephyr/misc/empty_file.c \
  C:/ncs/v3.2.4/zephyr/boards/nordic/nrf54l15dk/nrf54l_05_10_15_cpuapp_common.dtsi \
  C:/ncs/v3.2.4/zephyr/boards/nordic/nrf54l15dk/nrf54l15dk_common.dtsi \
  C:/ncs/v3.2.4/zephyr/boards/nordic/nrf54l15dk/nrf54l15dk_nrf54l_05_10_15-pinctrl.dtsi \
- C:/ncs/v3.2.4/zephyr/dts/vendor/nordic/nrf54l15_partition.dtsi
+ C:/ncs/v3.2.4/zephyr/dts/vendor/nordic/nrf54l15_partition.dtsi \
+ C:/ncs/kda/keystroke_dynamic/inference/boards/nrf54l15dk_nrf54l15_cpuapp.overlay

@@ -186,9 +186,14 @@ C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/clock_cont
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/console/CMakeFiles/drivers__console.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/console/CMakeFiles/edit_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/console/CMakeFiles/rebuild_cache.dir
+C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/display/CMakeFiles/edit_cache.dir
+C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/display/CMakeFiles/drivers__display.dir
+C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/display/CMakeFiles/rebuild_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/gpio/CMakeFiles/drivers__gpio.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/gpio/CMakeFiles/edit_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/gpio/CMakeFiles/rebuild_cache.dir
+C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/mipi_dbi/CMakeFiles/edit_cache.dir
+C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/mipi_dbi/CMakeFiles/rebuild_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/pinctrl/CMakeFiles/edit_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/pinctrl/CMakeFiles/drivers__pinctrl.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/pinctrl/CMakeFiles/rebuild_cache.dir
@@ -197,6 +202,11 @@ C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/pinctrl/re
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/serial/CMakeFiles/drivers__serial.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/serial/CMakeFiles/edit_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/serial/CMakeFiles/rebuild_cache.dir
+C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/spi/CMakeFiles/edit_cache.dir
+C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/spi/CMakeFiles/drivers__spi.dir
+C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/spi/CMakeFiles/rebuild_cache.dir
+C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/spi/spi_nxp_lpspi/CMakeFiles/edit_cache.dir
+C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/spi/spi_nxp_lpspi/CMakeFiles/rebuild_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/timer/CMakeFiles/drivers__timer.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/timer/CMakeFiles/edit_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/zephyr/drivers/timer/CMakeFiles/rebuild_cache.dir
@@ -369,8 +379,9 @@ C:/ncs/kda/keystroke_dynamic/inference/build/inference/modules/littlefs/CMakeFil
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/modules/littlefs/CMakeFiles/rebuild_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/modules/loramac-node/CMakeFiles/edit_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/modules/loramac-node/CMakeFiles/rebuild_cache.dir
-C:/ncs/kda/keystroke_dynamic/inference/build/inference/modules/lvgl/CMakeFiles/edit_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/modules/lvgl/CMakeFiles/rebuild_cache.dir
+C:/ncs/kda/keystroke_dynamic/inference/build/inference/modules/lvgl/CMakeFiles/modules__lvgl.dir
+C:/ncs/kda/keystroke_dynamic/inference/build/inference/modules/lvgl/CMakeFiles/edit_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/modules/mipi-sys-t/CMakeFiles/edit_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/modules/mipi-sys-t/CMakeFiles/rebuild_cache.dir
 C:/ncs/kda/keystroke_dynamic/inference/build/inference/modules/nanopb/CMakeFiles/edit_cache.dir

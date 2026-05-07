@@ -130,6 +130,8 @@ extern __weak ALIAS_OF(no_syscall_impl) void * const z_impl_log_filter_set;
 extern __weak ALIAS_OF(no_syscall_impl) void * const z_impl_log_frontend_filter_set;
 extern __weak ALIAS_OF(no_syscall_impl) void * const z_impl_log_panic;
 extern __weak ALIAS_OF(no_syscall_impl) void * const z_impl_log_process;
+extern __weak ALIAS_OF(no_syscall_impl) void * const z_impl_spi_release;
+extern __weak ALIAS_OF(no_syscall_impl) void * const z_impl_spi_transceive;
 extern __weak ALIAS_OF(no_syscall_impl) void * const z_impl_sys_cache_data_flush_and_invd_range;
 extern __weak ALIAS_OF(no_syscall_impl) void * const z_impl_sys_cache_data_flush_range;
 extern __weak ALIAS_OF(no_syscall_impl) void * const z_impl_sys_cache_data_invd_range;

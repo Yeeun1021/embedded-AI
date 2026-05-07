@@ -14,6 +14,7 @@ cmake:
      - 'C:/ncs/v3.2.4/zephyr/dts/bindings'
     files:
      - 'C:/ncs/v3.2.4/zephyr/boards/nordic/nrf54l15dk/nrf54l15dk_nrf54l15_cpuapp.dts'
+     - 'C:/ncs/kda/keystroke_dynamic/inference/boards/nrf54l15dk_nrf54l15_cpuapp.overlay'
     include-dirs:
      - 'C:/ncs/v3.2.4/nrf/include'
      - 'C:/ncs/v3.2.4/nrf/dts/common'
@@ -34,6 +35,8 @@ cmake:
      - 'C:/ncs/v3.2.4/zephyr/dts/arm'
      - 'C:/ncs/v3.2.4/zephyr/dts/arc'
      - 'C:/ncs/v3.2.4/zephyr/dts'
+    user-files:
+     - 'C:/ncs/kda/keystroke_dynamic/inference/boards/nrf54l15dk_nrf54l15_cpuapp.overlay'
   kconfig:
     files:
      - 'C:/ncs/v3.2.4/zephyr/boards/nordic/nrf54l15dk/nrf54l15dk_nrf54l15_cpuapp_defconfig'

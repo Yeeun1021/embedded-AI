@@ -1,11 +1,14 @@
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/logging/log.h>
+#include <lvgl.h>
+#include <zephyr/drivers/display.h>
 
 #include "tensorflow/lite/micro/micro_interpreter.h"
 #include "tensorflow/lite/micro/micro_mutable_op_resolver.h"
 #include "tensorflow/lite/micro/system_setup.h"
 #include "tensorflow/lite/schema/schema_generated.h"
+
 
 #include "kda_model.h"
 
@@ -17,6 +20,11 @@ static const float SCALER_MEAN[] = {
 static const float SCALER_STD[] = {
     353.395f, 283.576f, 268.252f, 265.173f, 118.110f, 83.595f, 89.994f};
 // ─────────────────────────────────────────────────────────────────────────────
+
+static lv_obj_t *label_title;
+static lv_obj_t *label_result;
+static lv_obj_t *label_scores;
+
 
 #define PIN_LEN          4
 #define NUM_FEATURES     7
@@ -45,6 +53,56 @@ static bool    sample_ready = false;
 constexpr int kTensorArenaSize = 20 * 1024;
 static uint8_t tensor_arena[kTensorArenaSize] __attribute__((aligned(16)));
 static tflite::MicroInterpreter* interpreter = nullptr;
+
+static void display_init(void)
+{
+    const struct device *display_dev =
+        DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
+    if (!device_is_ready(display_dev)) {
+        printk("Display not ready\n");
+        return;
+    }
+    display_blanking_off(display_dev);
+
+    lv_obj_set_style_bg_color(lv_screen_active(),
+        lv_color_hex(0x003300), LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(lv_screen_active(), LV_OPA_COVER, LV_PART_MAIN);
+
+    label_title = lv_label_create(lv_screen_active());
+    lv_obj_set_style_text_color(label_title, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
+    lv_label_set_text(label_title, "Welcome to KDA");
+    lv_obj_align(label_title, LV_ALIGN_TOP_MID, 0, 8);
+
+    label_result = lv_label_create(lv_screen_active());
+    lv_obj_set_style_text_color(label_result, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
+    lv_label_set_text(label_result, "Enter PIN");
+    lv_obj_align(label_result, LV_ALIGN_CENTER, 0, -10);
+
+    label_scores = lv_label_create(lv_screen_active());
+    lv_obj_set_style_text_color(label_scores, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
+    lv_label_set_text(label_scores, "");
+    lv_obj_align(label_scores, LV_ALIGN_BOTTOM_MID, 0, -8);
+
+    lv_timer_handler();
+}
+
+
+static void display_update(const char *result,
+                           const char *scores,
+                           bool authenticated)
+{
+    if (!label_result || !label_scores) return;  // safety check
+
+    lv_label_set_text(label_result, result);
+    lv_label_set_text(label_scores, scores);
+
+    lv_color_t bg = authenticated
+        ? lv_color_hex(0x330000)   // dark red
+        : lv_color_hex(0x003300);  // dark green
+          lv_obj_set_style_bg_color(lv_screen_active(), bg, LV_PART_MAIN);
+          lv_obj_set_style_bg_opa(lv_screen_active(), LV_OPA_COVER, LV_PART_MAIN);
+          lv_timer_handler();
+}
 
 static void button_handler(const struct device *dev,
                            struct gpio_callback *cb, uint32_t pins)
@@ -114,27 +172,45 @@ static void run_inference(void)
         }
     }
 
-    // Print all scores
-    printk("Scores: U3=%.0f%% U4=%.0f%% U5=%.0f%% U6=%.0f%%\n",
-           (double)(output->data.f[0]*100), (double)(output->data.f[1]*100),
-           (double)(output->data.f[2]*100), (double)(output->data.f[3]*100));
+    char scores_str[48];
+    snprintf(scores_str, sizeof(scores_str),
+             "U3:%d U4:%d\nU5:%d U6:%d",
+             (int)(output->data.f[0]*100),
+             (int)(output->data.f[1]*100),
+             (int)(output->data.f[2]*100),
+             (int)(output->data.f[3]*100));
 
-    if (max_score > 0.7f) {
+    if (max_score > 0.85f) {
+        char result_str[24];
+        snprintf(result_str, sizeof(result_str),
+                 "User%d\nOK!", predicted_user + 3);
         printk("IDENTIFIED as User%d\n", predicted_user + 3);
-        gpio_pin_set_dt(&led_bad, 1);
-        k_sleep(K_MSEC(2000));
-        gpio_pin_set_dt(&led_bad, 0);
+        display_update(result_str, scores_str, true);
+        gpio_pin_set_dt(&led_ok, 1);
+        for (int t = 0; t < 70; t++) {   // 70 x 100ms = 7000ms
+            k_sleep(K_MSEC(100));
+            lv_timer_handler();  
+            }
+        gpio_pin_set_dt(&led_ok, 0);
     } else {
-        printk("UNKNOWN USER - rejected\n");
+        printk("UNKNOWN - rejected\n");
+        display_update("UNKNOWN\nREJECTED", scores_str, false);
         gpio_pin_set_dt(&led_bad, 1);
-        k_sleep(K_MSEC(2000));
+        for (int t = 0; t < 70; t++) {   // 7000ms
+            k_sleep(K_MSEC(100));
+            lv_timer_handler();
+        }
         gpio_pin_set_dt(&led_bad, 0);
     }
+    display_update("Enter PIN", "", false);
 }
+
+
 
 int main(void)
 {
     tflite::InitializeTarget();
+    display_init();  
 
     gpio_pin_configure_dt(&led_ok,  GPIO_OUTPUT_INACTIVE);
     gpio_pin_configure_dt(&led_bad, GPIO_OUTPUT_INACTIVE);

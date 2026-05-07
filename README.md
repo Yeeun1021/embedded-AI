@@ -219,7 +219,29 @@ UNKNOWN USER - rejected
 ## Common Kconfig Options (prj.conf)
 When creating or modifying a `prj.conf`, use these patterns:
 ```
-CONFIG_GPIO=y              # For any GPIO usage
+CONFIG_GPIO=y
+CONFIG_LOG=y
+CONFIG_PRINTK=y
+CONFIG_TENSORFLOW_LITE_MICRO=y
+CONFIG_MAIN_STACK_SIZE=16384
+CONFIG_HEAP_MEM_POOL_SIZE=65536
+CONFIG_LV_Z_MEM_POOL_SIZE=32768
+CONFIG_FPU=y
+CONFIG_FPU_SHARING=y
+CONFIG_CPP=y
+CONFIG_STD_CPP17=y
+
+# TFT display
+CONFIG_SPI=y
+CONFIG_DISPLAY=y
+CONFIG_ST7735R=y
+CONFIG_MIPI_DBI=y
+CONFIG_LVGL=y
+CONFIG_LV_USE_LABEL=y
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_Z_BITS_PER_PIXEL=16
+CONFIG_LV_Z_VDB_SIZE=10
+CONFIG_LV_Z_DOUBLE_VDB=nCONFIG_GPIO=y              # For any GPIO usage
 CONFIG_PWM=y               # For PWM (servos, buzzers)
 CONFIG_ADC=y               # For analog input (microphone)
 CONFIG_SPI=y               # For SPI peripherals (camera, TFT)

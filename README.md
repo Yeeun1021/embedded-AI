@@ -145,18 +145,40 @@ static const float SCALER_STD[]  = { /* paste values here */ };
 Open a serial terminal at **115200 baud** after flashing. Example output:
 
 ```
+*** Booting nRF Connect SDK v3.2.4-4c3fc0d44534 ***
+*** Using Zephyr OS v4.2.99-9673eec75908 ***
 KDA Inference ready.
 Enter PIN: BTN0 -> BTN1 -> BTN2 -> BTN3
-
-Scores: U3=97%  U4=2%  U5=0%  U6=0%
 IDENTIFIED as User3
-
-Scores: U3=1%  U4=98%  U5=0%  U6=0%
+UNKNOWN - rejected
+IDENTIFIED as User5
+IDENTIFIED as User6
+IDENTIFIED as User5
+IDENTIFIED as User5
+IDENTIFIED as User6
+IDENTIFIED as User3
+# Wrong button, reset
+IDENTIFIED as User5
+IDENTIFIED as User3
+IDENTIFIED as User6
+IDENTIFIED as User5
 IDENTIFIED as User4
+IDENTIFIED as User4
+IDENTIFIED as User4
+UNKNOWN - rejected
+IDENTIFIED as User3
+IDENTIFIED as User4
+IDENTIFIED as User5
+IDENTIFIED as User6
 
-Scores: U3=12%  U4=11%  U5=38%  U6=39%
-UNKNOWN USER - rejected
 ```
+user 3 : short duration 1 | short interval 1 | short duration 2 | short interval 2 | short duration 3 | short interval 3 | short duration 4
+
+user 4 : long  duration 1 | short interval 1 | long duration  2 | short interval 2 | long  duration 3 | short interval 3 | long  duration 4
+
+user 5 : short duration 1 | long  interval 1 | short duration 2 | long  interval 2 | short duration 3 | long  interval 3 | short duration 4
+
+user 6 : short duration 1 | short interval 1 | long  duration 2 | long  interval 2 | long  duration 3 | long  interval 3 | short duration 4
 
 ---
 
